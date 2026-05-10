@@ -70,26 +70,46 @@ A React Native iOS app that surfaces Apple HealthKit data in a beautiful, dark-t
 
 ## Getting Started
 
+### Prerequisites
+
+- macOS with **Xcode 15+** installed
+- Node.js ≥ 18
+- CocoaPods (`gem install cocoapods`)
+- Physical iPhone (recommended — HealthKit has limited data in Simulator)
+
+### Setup
+
 ```bash
-# 1. Install JS dependencies
+# 1. Clone the repo
+git clone https://github.com/rishavkr206/HealthKit-Fitness-.git
+cd HealthKit-Fitness-
+
+# 2. Install JS dependencies
 npm install
 
-# 2. Install CocoaPods
+# 3. Generate the Xcode workspace (if not present)
+#    If you don't see a .xcodeproj, initialise one:
+#    npx react-native init HealthKitDashboard --template react-native-template-typescript
+#    Then copy the src/, ios/HealthKitDashboard/NativeModules/, and config files into it.
+
+# 4. Install CocoaPods
 cd ios && pod install && cd ..
 
-# 3. Run on iOS simulator / device
+# 5. Run on device / simulator
 npx react-native run-ios
 ```
 
-> **Note:** HealthKit is only available on physical iOS devices and the iOS Simulator (with limited data). It is **not** available on Android.
+> **Note:** HealthKit is only available on iOS. It is **not** available on Android.
 
-### Xcode Requirements
+### Xcode Configuration
 
-- Enable the **HealthKit** capability in the target's *Signing & Capabilities*.
-- The bridging header must be set in *Build Settings → Swift Compiler → Objective-C Bridging Header* to:
-  ```
-  HealthKitDashboard/NativeModules/HealthKitDashboard-Bridging-Header.h
-  ```
+1. Open `ios/HealthKitDashboard.xcworkspace` in Xcode.
+2. Enable the **HealthKit** capability in *Signing & Capabilities*.
+3. Verify the bridging header is set in *Build Settings → Swift Compiler → Objective-C Bridging Header*:
+   ```
+   HealthKitDashboard/NativeModules/HealthKitDashboard-Bridging-Header.h
+   ```
+4. Ensure `HealthKitDashboard.entitlements` is referenced in *Build Settings → Code Signing Entitlements*.
 
 ---
 
@@ -97,32 +117,39 @@ npx react-native run-ios
 
 ```
 HealthKitDashboard/
+├── index.js                          # RN entry point
+├── App.tsx                           # Root component
+├── package.json
+├── tsconfig.json                     # TypeScript config
+├── babel.config.js                   # Metro Babel preset + Reanimated
+├── metro.config.js                   # Metro bundler config
+├── .gitignore
 ├── ios/
 │   ├── Podfile
 │   └── HealthKitDashboard/
 │       ├── AppDelegate.swift
 │       ├── Info.plist
+│       ├── HealthKitDashboard.entitlements
 │       └── NativeModules/
-│           ├── HealthKitManager.swift
-│           ├── HealthKitBridge.swift
+│           ├── HealthKitManager.swift          # Pure Swift HealthKit API
+│           ├── HealthKitBridge.swift            # RN bridge (Swift side)
+│           ├── HealthKitBridge.m                # RN bridge (ObjC registration)
 │           └── HealthKitDashboard-Bridging-Header.h
 ├── src/
 │   ├── services/
-│   │   └── HealthKitService.ts
+│   │   └── HealthKitService.ts       # Typed JS wrapper over native bridge
 │   ├── hooks/
-│   │   └── useHealthData.ts
+│   │   └── useHealthData.ts          # Auth + fetch + auto-refresh hook
 │   ├── screens/
-│   │   ├── DashboardScreen.tsx
-│   │   ├── StepsDetailScreen.tsx
-│   │   ├── HeartRateScreen.tsx
-│   │   └── MindfulnessScreen.tsx
+│   │   ├── DashboardScreen.tsx       # Main grid of health metrics
+│   │   ├── StepsDetailScreen.tsx     # Weekly step chart + stats
+│   │   ├── HeartRateScreen.tsx       # HR chart + min/max
+│   │   └── MindfulnessScreen.tsx     # Timer + save to HealthKit
 │   ├── components/
-│   │   ├── StatCard.tsx
-│   │   └── ChartView.tsx
+│   │   ├── StatCard.tsx              # Glassmorphic metric card
+│   │   └── ChartView.tsx             # Themed line chart wrapper
 │   └── navigation/
-│       └── AppNavigator.tsx
-├── App.tsx
-├── package.json
+│       └── AppNavigator.tsx          # Native stack navigator
 └── README.md
 ```
 
