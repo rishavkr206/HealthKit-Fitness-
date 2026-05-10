@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+  <!-- HealthKit Usage Descriptions -->
+  <key>NSHealthShareUsageDescription</key>
+  <string>HealthKitDashboard needs access to your health data to display your activity, heart rate, and mindfulness metrics on the dashboard.</string>
+
+  <key>NSHealthUpdateUsageDescription</key>
+  <string>HealthKitDashboard would like to save mindfulness sessions and other health data on your behalf.</string>
+
+  <!-- HealthKit Entitlement -->
+  <key>UIRequiredDeviceCapabilities</key>
+  <array>
+    <string>healthkit</string>
+  </array>
+
+  <!-- Standard RN keys -->
+  <key>CFBundleDevelopmentRegion</key>
+  <string>en</string>
+
+  <key>CFBundleDisplayName</key>
+  <string>HealthKit Dashboard</string>
+
+  <key>CFBundleExecutable</key>
+  <string>$(EXECUTABLE_NAME)</string>
+
+  <key>CFBundleIdentifier</key>
+  <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+
+  <key>CFBundleName</key>
+  <string>$(PRODUCT_NAME)</string>
+
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+
+  <key>CFBundleShortVersionString</key>
+  <string>1.0</string>
+
+  <key>CFBundleVersion</key>
+  <string>1</string>
+
+  <key>LSRequiresIPhoneOS</key>
+  <true/>
+
+  <key>UILaunchStoryboardName</key>
+  <string>LaunchScreen</string>
+
+  <key>UIViewControllerBasedStatusBarAppearance</key>
+  <false/>
+
+</dict>
+</plist>
